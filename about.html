@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개 — 기초연금·건보 피부양자 자격 진단소</title>
+<meta name="description" content="기초연금·건보 피부양자 자격 진단소를 만든 이유와 원칙, 계산의 한계를 적었습니다. 서버 전송·광고·추적 없이 브라우저에서만 계산합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydnhayla.github.io/basic-pension-lab/about.html">
+<meta name="theme-color" content="#234b5e">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">연금</span><span>기초연금·건보 피부양자 진단소</span></a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="index.html#calc">계산기</a><a href="guide.html">2026 기준</a><a href="index.html#faq">자주 묻는 질문</a><a href="about.html" aria-current="page">소개</a></nav>
+  </div>
+</header>
+
+<main class="wrap prose" style="max-width:860px">
+  <div class="page-head" style="padding-left:0;padding-right:0">
+    <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>ABOUT</p>
+    <h1>은퇴 후 통장에 들어오는 돈부터 정리하려고 만들었습니다</h1>
+    <p>기초연금은 선정기준액·소득인정액·국민연금 연계감액·부부감액·소득역전방지가 겹쳐 있어, 정작 “나는 얼마 받나”를 알기 어렵습니다. 건강보험 피부양자 자격도 소득·재산·사업소득이 따로 놀아 헷갈립니다. 이 도구는 그 두 질문에 숫자로 답하기 위해 만들었습니다.</p>
+  </div>
+
+  <h2>무엇을 계산하나요</h2>
+  <ul>
+    <li><b>기초연금 수급액</b> — 단독·부부가구의 소득인정액과 국민연금 급여액·A급여액으로 연계감액, 부부 20% 감액, 소득역전방지 감액을 차례로 적용합니다.</li>
+    <li><b>소득인정액</b> — 근로·사업·연금·이자소득과 일반재산·금융재산·부채·고급자동차를 월 소득으로 환산해 선정기준액과 비교합니다.</li>
+    <li><b>건강보험 피부양자</b> — 소득 2,000만원, 사업소득, 재산세 과표 5.4억·9억, 형제자매 1.8억, 기혼자 부부 요건을 하나씩 확인합니다.</li>
+    <li><b>2027년 개편 미리보기</b> — 2026년 12월 7일 국회 보건복지위를 통과한 차등지급안을 구간별로 계산합니다(미확정).</li>
+  </ul>
+
+  <h2>원칙</h2>
+  <ul>
+    <li><b>서버가 없습니다.</b> 정적 GitHub Pages로만 운영하고, 입력한 값은 브라우저 저장 공간에만 둡니다.</li>
+    <li><b>광고·추적 스크립트를 넣지 않았습니다.</b> 외부 도메인 요청도 0건입니다.</li>
+    <li><b>숫자의 출처를 밝힙니다.</b> 2026년 시행 고시·공단 자료를 기준으로 하고, <a href="guide.html">2026 기준</a> 페이지에 근거와 확인 날짜를 적었습니다.</li>
+    <li><b>과장하지 않습니다.</b> 이 도구는 행정·법률 자문이 아니며, 수급 결정과 피부양자 판정을 대신하지 않습니다.</li>
+  </ul>
+
+  <h2>계산의 한계</h2>
+  <p>실제 수급액은 국민연금공단과 지방자치단체가 소득·재산을 조회해 결정합니다. A급여액, 직역연금, 무료임차소득, 금융재산 조회, 재산 시가표준액, 감액 사유에 따라 결과가 달라 이 계산기에 모두 담지 못했습니다. 2027년 개편안은 법사위·본회의와 2027년 고시 전까지 확정된 내용이 아닙니다. 계산 결과는 조건을 비교하는 재료로 쓰고, 최종 확인은 국민연금공단(1355)·국민건강보험공단(1577-1000)에 하세요.</p>
+
+  <h2>만든 사람</h2>
+  <p>리차드(이용동)가 직접 만들고 운영합니다. 같은 방식으로 만든 무료 도구 15종이 <a href="index.html#calc">계산기 아래</a>에 있습니다. 오류 제보나 개선 의견은 <a href="https://richard-automation.blogspot.com/" rel="noopener" target="_blank">블로그</a>로 보내 주세요.</p>
+
+  <p style="margin:26px 0 10px"><a class="btn btn-primary" href="index.html#calc">계산기로 가기</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <p class="footer-note"><strong>기초연금·건보 피부양자 자격 진단소</strong> · 2026년 기준의 참고용 도구입니다.</p>
+    <nav class="footer-links" aria-label="바닥글 메뉴"><a href="index.html">계산기</a><a href="guide.html">2026 기준</a><a href="privacy.html">개인정보</a></nav>
+  </div>
+</footer>
+</body>
+</html>

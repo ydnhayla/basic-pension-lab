@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ydnhayla.github.io/basic-pension-lab/sitemap.xml

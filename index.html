@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (location.search.indexOf('errcheck=1') > -1) { window.__errs = []; window.addEventListener('error', function (e) { window.__errs.push(String(e.message)); }); window.addEventListener('unhandledrejection', function (e) { window.__errs.push(String(e.reason)); }); }</script>
+<title>기초연금·건보 피부양자 자격 진단소 | 2026 수급액·부부감액·국민연금 연계감액 — Basic Pension Lab</title>
+<meta name="description" content="2026년 기준 기초연금 선정기준액(단독 247만·부부 395.2만)과 기준연금액 34만9,700원, 부부 20% 감액, 국민연금 연계감액, 소득역전방지 감액을 계산합니다. 건강보험 피부양자 유지·탈락도 소득 2,000만원·재산세 과표 5.4억/9억 기준으로 진단합니다. 회원가입·광고 없이 무료.">
+<link rel="canonical" href="https://ydnhayla.github.io/basic-pension-lab/">
+<meta name="theme-color" content="#234b5e">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="기초연금·건보 피부양자 자격 진단소">
+<meta property="og:title" content="기초연금, 나는 얼마 받을까 — 2026 수급액·부부감액 계산">
+<meta property="og:description" content="단독 247만·부부 395.2만 선정기준액, 기준연금액 34만9,700원, 부부 20% 감액과 국민연금 연계감액, 소득역전방지까지. 건강보험 피부양자 유지·탈락도 함께 진단합니다.">
+<meta property="og:url" content="https://ydnhayla.github.io/basic-pension-lab/">
+<meta property="og:image" content="https://ydnhayla.github.io/basic-pension-lab/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ydnhayla.github.io/basic-pension-lab/#app",
+      "name": "기초연금·건보 피부양자 자격 진단소",
+      "alternateName": "Basic Pension Lab",
+      "url": "https://ydnhayla.github.io/basic-pension-lab/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "2026년 기준 기초연금 선정기준액·기준연금액, 부부 20% 감액, 국민연금 연계감액, 소득역전방지 감액과 건강보험 피부양자 유지·탈락을 계산하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["기초연금 수급액(단독·부부)", "소득인정액 간편 계산", "건강보험 피부양자 자가진단", "2027년 개편안 미리보기", "결과 카드 PNG 저장"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ydnhayla.github.io/basic-pension-lab/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 기초연금 최대 수령액은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 기준연금액은 월 349,700원입니다. 부부가 모두 수급자이면 각각 20% 감액되어 1인당 279,760원, 부부 합계 559,520원이 최대입니다. 국민연금 연계감액과 소득역전방지 감액이 적용되면 실제 수령액은 줄어듭니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 기초연금 선정기준액은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "단독가구는 월 소득인정액 247만원, 부부가구는 월 395만 2,000원입니다. 2025년(단독 228만원·부부 364만 8,000원)보다 8.3% 올랐습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "국민연금을 받으면 기초연금이 얼마나 깎이나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국민연금 급여액(부양가족연금 제외)이 기준연금액의 150%인 524,550원 이하이면 깎이지 않습니다. 524,550원 초과 699,400원 이하이면 '기준연금액의 250% − 국민연금'과 A급여 산식 중 큰 금액을, 699,400원 초과이면 A급여 산식을 적용합니다. A급여액이 262,270원을 넘지 않으면 국민연금이 많아도 감액이 없을 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "부부가 둘 다 받으면 왜 20%씩 깎이나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "기초연금법 제8조제1항이 본인과 배우자가 모두 수급권자인 경우 각각의 기초연금액에서 20%를 감액하도록 정하고 있습니다. 2026년에는 349,700원의 80%인 279,760원씩, 합계 559,520원을 받습니다. 2027년 4월 개편안(법안 통과 전)은 소득 하위 45% 이하 부부의 감액률을 10%로 낮춥니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "소득역전방지 감액은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "소득인정액과 기초연금액을 합한 금액이 선정기준액을 넘지 않도록 기초연금을 조정하는 제도입니다. 선정기준액에서 소득인정액을 뺀 금액이 기준연금액의 10%(34,970원) 이하이면 34,970원을 지급하고, 10%를 넘으면 그 차액만 지급합니다. 부부는 20%(69,940원) 기준을 씁니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "건강보험 피부양자는 소득이 얼마까지 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이자·배당·사업·근로·연금·기타소득을 합쳐 연 2,000만원 이하이어야 합니다. 사업소득은 원칙적으로 없어야 하고, 사업자등록이 없으면 연 500만원까지 인정됩니다(주택임대소득 제외). 재산세 과세표준 합이 5.4억원 이하이면 소득 2,000만원까지, 5.4억원 초과 9억원 이하이면 연 1,000만원 이하이어야 하며, 9억원을 넘으면 탈락합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보는 어디에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 저장 공간(localStorage)에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. 초기화 버튼으로 언제든 지울 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">연금</span><span>기초연금·건보 피부양자 진단소</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#calc" aria-current="page">계산기</a>
+      <a href="guide.html">2026 기준</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>BASIC PENSION LAB</p>
+    <h1>기초연금, 나는 <span class="accent">얼마</span> 받을까<br>부부감액·국민연금·피부양자까지 <span class="accent">숫자로</span></h1>
+    <p class="lead">2026년 <b>선정기준액(단독 247만·부부 395.2만)</b>과 <b>기준연금액 34만 9,700원</b>, <b>부부 20% 감액</b>, <b>국민연금 연계감액</b>, <b>소득역전방지 감액</b>을 한 화면에서 계산합니다. 은퇴 후 <b>건강보험 피부양자</b>로 남을 수 있는지도 소득 2,000만원·재산세 과표 5.4억/9억 기준으로 진단합니다.</p>
+    <div class="chips">
+      <span class="chip"><b>4</b> 가지 진단</span>
+      <span class="chip"><b>349,700</b>원 기준연금액</span>
+      <span class="chip"><b>247</b>만·<b>395.2</b>만 선정기준액</span>
+      <span class="chip"><b>20</b>% 부부감액</span>
+      <span class="chip"><b>2,000</b>만원 피부양자 소득</span>
+      <span class="chip"><b>0</b>원 · 회원가입 없음</span>
+    </div>
+    <p class="disclaimer"><strong>참고용 시뮬레이션입니다.</strong> 실제 수급액은 국민연금공단·지방자치단체가 소득·재산을 조회해 결정하며, A급여액·가구 유형·직역연금·감액 사유에 따라 달라집니다. 이 도구는 행정·법률 자문이 아닙니다. 수치는 <b>2026년 1월 1일 시행 기준</b>으로 2026년 12월 13일에 확인했습니다.</p>
+  </section>
+
+  <section class="wrap calc" id="calc">
+    <div class="tabs" role="tablist" aria-label="진단 선택">
+      <button class="tab is-on" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-tab="1">
+        <span class="tab__no">①</span><span class="tab__name">기초연금 수급액</span><span class="tab__sub">단독·부부·감액</span>
+      </button>
+      <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-tab="2" tabindex="-1">
+        <span class="tab__no">②</span><span class="tab__name">소득인정액</span><span class="tab__sub">자격 판정</span>
+      </button>
+      <button class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-tab="3" tabindex="-1">
+        <span class="tab__no">③</span><span class="tab__name">건보 피부양자</span><span class="tab__sub">유지·탈락</span>
+      </button>
+      <button class="tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-tab="4" tabindex="-1">
+        <span class="tab__no">④</span><span class="tab__name">2027 개편</span><span class="tab__sub">차등지급 미리보기</span>
+      </button>
+    </div>
+
+    <!-- ================= ① 기초연금 수급액 ================= -->
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+      <div class="calc-grid">
+        <form class="card" id="form-1" novalidate>
+          <h2>이번 달 기초연금이 얼마인지</h2>
+          <p class="hint">가구 유형과 소득인정액, 국민연금 수령액을 넣으면 부부감액·국민연금 연계감액·소득역전방지 감액을 차례로 적용해 최종 수령액을 보여 줍니다.</p>
+
+          <h3><span class="step-no">1</span>가구와 소득</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f1-type">가구 유형</label>
+              <select id="f1-type">
+                <option value="single" selected>단독가구 (배우자 없음)</option>
+                <option value="couple">부부가구 (배우자 있음)</option>
+              </select>
+              <span class="sub">배우자가 있어도 한 명만 신청하면 부부가구 기준을 적용합니다.</span>
+            </div>
+            <div class="field">
+              <label for="f1-income">월 소득인정액</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-income" inputmode="numeric" placeholder="예: 1,200,000"><span class="unit">원</span></div>
+              <span class="sub">소득평가액 + 재산의 월 소득환산액. 모르면 ②번에서 먼저 계산하세요.</span>
+            </div>
+          </div>
+
+          <h3><span class="step-no">2</span>국민연금</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f1-p1">본인 국민연금 월 급여액 <span class="tag">부양가족연금 제외</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-p1" inputmode="numeric" placeholder="없으면 비워 두세요"><span class="unit">원</span></div>
+              <span class="sub">통장에 들어오는 노령연금에서 배우자·자녀 부양가족연금을 뺀 금액입니다.</span>
+            </div>
+            <div class="field">
+              <label for="f1-a1">본인 A급여액 <span class="tag">소득재분배급여</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-a1" inputmode="numeric" placeholder="모르면 0"><span class="unit">원</span></div>
+              <span class="sub">국민연금공단 ‘A급여액 조회’ 또는 1355에서 확인합니다.</span>
+            </div>
+          </div>
+          <div class="row2" id="f1-couple-block" hidden>
+            <div class="field">
+              <label for="f1-p2">배우자 국민연금 월 급여액</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-p2" inputmode="numeric" placeholder="없으면 비워 두세요"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f1-a2">배우자 A급여액</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f1-a2" inputmode="numeric" placeholder="모르면 0"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <details class="bd" style="margin-top:4px">
+            <summary>A급여액을 모르면 어떻게 하나요?</summary>
+            <div style="padding:4px 2px 0;color:var(--ink-2);font-size:14px;line-height:1.75">
+              <p style="margin:0 0 6px">A급여액은 국민연금 급여 중 가입자 전체 평균소득(A값)을 기준으로 정해지는 ‘소득재분배급여’입니다. 국민연금공단 홈페이지 → 전자민원 → <b>A급여액 조회</b>, 또는 국민연금공단(1355)·지사에서 확인할 수 있습니다.</p>
+              <p style="margin:0">모르면 <b>0</b>으로 두세요. 이때는 연계감액이 계산되지 않아 실제보다 많게 나올 수 있습니다. 국민연금 월 급여액이 52만 4,550원 이하이면 A급여와 관계없이 감액이 없습니다.</p>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-1">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-1">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-1">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r1" aria-live="polite">
+            <div class="res-head"><p class="res-label">월 기초연금</p><span class="res-tag" id="r1-tag">대기 중</span></div>
+            <p class="res-big" id="r1-big" style="font-size:26px;color:var(--ink-2)">소득인정액을 넣어 주세요</p>
+            <p class="res-sub" id="r1-sub"></p>
+            <div class="meters" id="r1-meters" hidden></div>
+            <div class="kv" id="r1-kv"></div>
+            <div class="table-wrap" id="r1-table-wrap" hidden>
+              <table class="tbl" id="r1-table"><thead></thead><tbody></tbody></table>
+            </div>
+            <ul class="advice" id="r1-notes"></ul>
+            <div class="card-actions" id="r1-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-1">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-1">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-1" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">기초연금은 매월 25일(토·공휴일이면 전날) 지급됩니다. 신청한 날이 속한 달부터 지급되고, 65세 생일이 속한 달의 한 달 전부터 신청할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ② 소득인정액 ================= -->
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-2" novalidate>
+          <h2>소득인정액, 기준 안에 들어오나</h2>
+          <p class="hint">소득과 재산을 월 소득처럼 환산해 선정기준액과 비교합니다. 근로소득은 116만원을 뺀 뒤 70%만, 재산은 연 4%를 12개월로 나눠 반영합니다.</p>
+
+          <h3><span class="step-no">1</span>가구와 지역</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-type">가구 유형</label>
+              <select id="f2-type">
+                <option value="single" selected>단독가구 — 247만원</option>
+                <option value="couple">부부가구 — 395만 2,000원</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f2-area">거주 지역 <span class="tag">기본재산 공제</span></label>
+              <select id="f2-area">
+                <option value="metro" selected>대도시 — 1억 3,500만원</option>
+                <option value="city">중소도시 — 8,500만원</option>
+                <option value="rural">농어촌 — 7,250만원</option>
+              </select>
+              <span class="sub">특별시·광역시의 구, 특례시는 대도시 / 도의 시·세종은 중소도시 / 도의 군은 농어촌입니다.</span>
+            </div>
+          </div>
+
+          <h3><span class="step-no">2</span>월 소득</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-work">근로소득 <span class="tag">월</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-work" inputmode="numeric" placeholder="예: 2,000,000"><span class="unit">원</span></div>
+              <span class="sub">116만원 공제 후 70%만 반영됩니다.</span>
+            </div>
+            <div class="field">
+              <label for="f2-business">사업소득 <span class="tag">월</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-business" inputmode="numeric" placeholder="없으면 비워 두세요"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-pension">공적연금 <span class="tag">국민연금 등 월</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-pension" inputmode="numeric" placeholder="예: 400,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f2-interest">이자·배당소득 <span class="tag">월</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-interest" inputmode="numeric" placeholder="예: 50,000"><span class="unit">원</span></div>
+              <span class="sub">월 4만원까지 공제됩니다.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f2-other">기타소득 <span class="tag">재산소득·무료임차소득 등 월</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f2-other" inputmode="numeric" placeholder="없으면 비워 두세요"><span class="unit">원</span></div>
+          </div>
+
+          <h3><span class="step-no">3</span>재산</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-general">일반재산 <span class="tag">주택 시가표준액·전세보증금 등</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-general" inputmode="numeric" placeholder="예: 300,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f2-financial">금융재산 <span class="tag">예금·주식·보험</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-financial" inputmode="numeric" placeholder="예: 50,000,000"><span class="unit">원</span></div>
+              <span class="sub">2,000만원까지 공제됩니다.</span>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f2-debt">부채 <span class="tag">주택담보대출 등</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-debt" inputmode="numeric" placeholder="예: 50,000,000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="f2-luxury">고급자동차 가액 <span class="tag">4,000만원 이상</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f2-luxury" inputmode="numeric" placeholder="없으면 비워 두세요"><span class="unit">원</span></div>
+              <span class="sub">차량가액이 그대로 월 소득에 더해집니다(차령 10년 이상·생업용 등은 제외).</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f2-membership">회원권 가액 <span class="tag">골프·콘도 등</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f2-membership" inputmode="numeric" placeholder="없으면 비워 두세요"><span class="unit">원</span></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-2">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-2">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-2">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r2" aria-live="polite">
+            <div class="res-head"><p class="res-label">월 소득인정액</p><span class="res-tag" id="r2-tag">대기 중</span></div>
+            <p class="res-big" id="r2-big" style="font-size:26px;color:var(--ink-2)">소득과 재산을 넣어 주세요</p>
+            <p class="res-sub" id="r2-sub"></p>
+            <div class="meters" id="r2-meters" hidden></div>
+            <div class="kv" id="r2-kv"></div>
+            <div class="table-wrap" id="r2-table-wrap" hidden>
+              <table class="tbl" id="r2-table"><thead></thead><tbody></tbody></table>
+            </div>
+            <ul class="advice" id="r2-notes"></ul>
+            <div class="card-actions" id="r2-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-2">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-2">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-2" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">이 계산기는 2026년 기준 소득인정액 산정 방식을 단순화한 참고용입니다. 공단은 금융정보 조회, 재산 시가표준액, 무료임차소득 등을 반영해 결정합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ③ 건보 피부양자 ================= -->
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-3" novalidate>
+          <h2>건강보험 피부양자로 남을 수 있나</h2>
+          <p class="hint">직장가입자에게 생계를 의존하는 가족이 피부양자가 되려면 부양요건·소득요건·재산요건을 모두 충족해야 합니다. 하나라도 벗어나면 지역가입자로 전환됩니다.</p>
+
+          <h3><span class="step-no">1</span>관계와 부양</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f3-relation">직장가입자와의 관계</label>
+              <select id="f3-relation">
+                <option value="parent" selected>직계존속 (부모·배우자의 부모)</option>
+                <option value="spouse">배우자</option>
+                <option value="child">직계비속 (자녀)과 그 배우자</option>
+                <option value="sibling">형제·자매</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f3-property">재산세 과세표준 합 <span class="tag">토지·건물·주택·선박·항공기</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f3-property" inputmode="numeric" placeholder="예: 300,000,000"><span class="unit">원</span></div>
+              <span class="sub">집값·공시가격이 아니라 재산세 고지서의 과세표준입니다. 주택은 공시가격 × 공정시장가액비율(60%, 1주택 43~45%)로 계산됩니다.</span>
+            </div>
+          </div>
+          <label class="check-line"><input type="checkbox" id="f3-married"> 기혼자입니다 (부부 모두 요건을 충족해야 함)</label>
+          <label class="check-line" id="f3-spouse-line" hidden><input type="checkbox" id="f3-spouse-ok"> 배우자도 소득·사업소득 요건을 충족합니다</label>
+          <label class="check-line" id="f3-sibling-line" hidden><input type="checkbox" id="f3-sibling-ok"> 형제·자매 요건(미혼이며 65세 이상·30세 미만·장애인·유공자 등)을 충족합니다</label>
+
+          <h3><span class="step-no">2</span>소득</h3>
+          <div class="field">
+            <label for="f3-income">연 소득 합계 <span class="tag">이자·배당·사업·근로·연금·기타</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f3-income" inputmode="numeric" placeholder="예: 18,000,000"><span class="unit">원</span></div>
+            <span class="sub">비과세소득은 빠집니다. 공적연금은 연금소득공제 전, 근로소득은 근로소득공제 전 금액입니다.</span>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f3-registered">사업자등록</label>
+              <select id="f3-registered">
+                <option value="none" selected>없음</option>
+                <option value="yes">있음</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f3-business">사업소득금액 <span class="tag">연</span></label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f3-business" inputmode="numeric" placeholder="없으면 비워 두세요"><span class="unit">원</span></div>
+              <span class="sub">매출이 아니라 필요경비를 뺀 소득금액입니다.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f3-rental">주택임대소득 <span class="tag">연</span></label>
+            <div class="unit-row"><input type="text" class="money has-unit" id="f3-rental" inputmode="numeric" placeholder="없으면 비워 두세요"><span class="unit">원</span></div>
+            <span class="sub">주택임대소득이 있으면 사업자등록이 없어도 500만원 예외를 받지 못합니다.</span>
+          </div>
+          <label class="check-line"><input type="checkbox" id="f3-disabled"> 장애인 등록 또는 국가유공자·보훈보상대상자 상이등급 판정을 받았습니다</label>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-3">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-3">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-3">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r3" aria-live="polite">
+            <div class="res-head"><p class="res-label">피부양자 자격 진단</p><span class="res-tag" id="r3-tag">대기 중</span></div>
+            <p class="res-big" id="r3-big" style="font-size:26px;color:var(--ink-2)">소득과 재산을 넣어 주세요</p>
+            <p class="res-sub" id="r3-sub"></p>
+            <div class="kv" id="r3-kv"></div>
+            <ul class="advice" id="r3-notes"></ul>
+            <div class="card-actions" id="r3-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-3">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-3">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-3" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">최종 판정은 국민건강보험공단(1577-1000)이 합니다. 소득은 1~10월에는 전전년도, 11~12월에는 전년도 자료를, 재산은 해당 연도 6월 1일 기준 재산세 자료를 반영합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ④ 2027 개편 ================= -->
+    <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+      <div class="calc-grid">
+        <form class="card" id="form-4" novalidate>
+          <h2>2027년 4월부터 얼마가 되나</h2>
+          <p class="hint">소득 구간에 따라 기초연금을 3단계로 나눠 지급하는 개편안(2026.12.7. 국회 보건복지위 통과)을 미리 계산합니다. 법사위·본회의를 거쳐야 확정되므로 참고용입니다.</p>
+
+          <h3><span class="step-no">1</span>가구와 소득</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="f4-type">가구 유형</label>
+              <select id="f4-type">
+                <option value="single" selected>단독가구</option>
+                <option value="couple">부부가구</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f4-income">월 소득인정액</label>
+              <div class="unit-row"><input type="text" class="money has-unit" id="f4-income" inputmode="numeric" placeholder="예: 400,000"><span class="unit">원</span></div>
+              <span class="sub">2027년 구간 경계는 아직 고시되지 않았습니다. 이 도구는 2026년 기준중위소득 20%·40%를 잠정 경계로 씁니다.</span>
+            </div>
+          </div>
+          <p class="inline-note"><b>확정된 것이 아닙니다.</b> 2027년 기초연금 예산(25조 7,540억 원)은 2026년 12월 2일 국회를 통과했지만, 차등지급·부부감액 완화를 담은 기초연금법 개정안은 법제사법위원회와 본회의가 남아 있습니다. 2027년 선정기준액·기준연금액도 아직 고시되지 않았습니다.</p>
+
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="demo-4">예시로 채우기</button>
+            <button class="btn btn-ghost" type="button" id="reset-4">초기화</button>
+            <button class="btn btn-ghost" type="button" id="print-4">인쇄·PDF</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="card result" id="r4" aria-live="polite">
+            <div class="res-head"><p class="res-label">2027년 4월 이후 예상액</p><span class="res-tag" id="r4-tag">미확정</span></div>
+            <p class="res-big" id="r4-big" style="font-size:26px;color:var(--ink-2)">소득인정액을 넣어 주세요</p>
+            <p class="res-sub" id="r4-sub"></p>
+            <div class="kv" id="r4-kv"></div>
+            <div class="table-wrap" id="r4-table-wrap" hidden>
+              <table class="tbl" id="r4-table"><thead></thead><tbody></tbody></table>
+            </div>
+            <ul class="advice" id="r4-notes"></ul>
+            <div class="card-actions" id="r4-actions" hidden>
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-4">결과 복사</button>
+              <button class="btn btn-primary btn-sm" type="button" id="card-4">요약 카드 PNG</button>
+            </div>
+            <canvas id="canvas-4" width="1080" height="1350" aria-hidden="true" style="display:none"></canvas>
+          </div>
+          <p class="fineprint">2027년 1~3월은 2026년과 같은 34만 9,700원으로 지급하고, 소득 하위 45%에는 물가 인상분(월 9,090원 추정)을 소급합니다. 국민연금 연계감액·소득역전방지 감액은 별도로 적용됩니다.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="wrap section" id="structure">
+    <h2 class="sect-title">기초연금, 이 순서로 정해집니다</h2>
+    <div class="flow">
+      <div class="flow-step"><span>1</span><b>신청</b><p>65세 생일 한 달 전부터 주민센터·국민연금공단·복지로</p></div>
+      <div class="flow-step"><span>2</span><b>소득·재산 조회</b><p>소득인정액을 선정기준액과 비교</p></div>
+      <div class="flow-step"><span>3</span><b>기준연금액</b><p>2026년 349,700원, 국민연금 연계감액</p></div>
+      <div class="flow-step"><span>4</span><b>부부·소득역전 감액</b><p>20% 감액, 선정기준액 넘지 않게 조정</p></div>
+      <div class="flow-step"><span>5</span><b>매월 25일 지급</b><p>본인 계좌, 신청한 달부터</p></div>
+    </div>
+    <p class="lead" style="margin-top:18px"><a href="guide.html">2026 선정기준액·감액 산식·피부양자 기준 전체 보기 →</a></p>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2 class="sect-title">자주 묻는 질문</h2>
+    <div class="faq">
+    <details class="qa"><summary>2026년 기초연금 최대 수령액은 얼마인가요?</summary><div class="a"><p>기준연금액은 월 349,700원입니다. 부부가 모두 수급자이면 각각 20% 감액되어 1인당 279,760원, 부부 합계 559,520원이 최대입니다. 국민연금 연계감액과 소득역전방지 감액이 적용되면 실제 수령액은 줄어듭니다.</p></div></details>
+    <details class="qa"><summary>선정기준액은 얼마이고, 무엇을 보고 판단하나요?</summary><div class="a"><p>2026년 선정기준액은 단독가구 월 247만원, 부부가구 월 395만 2,000원입니다. 월급이나 연금만 보는 것이 아니라 소득평가액과 재산의 월 소득환산액을 더한 <b>소득인정액</b>으로 판단합니다. 자녀의 소득·재산은 반영하지 않습니다.</p></div></details>
+    <details class="qa"><summary>국민연금을 받으면 기초연금이 얼마나 깎이나요?</summary><div class="a"><p>국민연금 급여액(부양가족연금 제외)이 524,550원 이하이면 감액이 없습니다. 524,550원 초과 699,400원 이하이면 ‘기준연금액의 250% − 국민연금’과 A급여 산식 중 큰 금액을, 699,400원 초과이면 A급여 산식을 적용합니다. A급여액이 262,270원을 넘지 않으면 국민연금이 많아도 감액이 없을 수 있습니다.</p></div></details>
+    <details class="qa"><summary>부부가 둘 다 받으면 왜 20%씩 깎이나요?</summary><div class="a"><p>기초연금법 제8조제1항이 본인과 배우자가 모두 수급권자인 경우 각각의 기초연금액에서 20%를 감액하도록 정하고 있습니다. 2026년에는 349,700원의 80%인 279,760원씩 받습니다. 2027년 4월 개편안(법안 통과 전)은 소득 하위 45% 이하 부부의 감액률을 10%로 낮춥니다.</p></div></details>
+    <details class="qa"><summary>소득역전방지 감액은 무엇인가요?</summary><div class="a"><p>소득인정액과 기초연금액을 합한 금액이 선정기준액을 넘지 않도록 기초연금을 조정하는 제도입니다. 선정기준액에서 소득인정액을 뺀 금액이 기준연금액의 10%(34,970원) 이하이면 34,970원을, 10%를 넘으면 그 차액을 지급합니다. 부부는 20%(69,940원) 기준을 씁니다.</p></div></details>
+    <details class="qa"><summary>건강보험 피부양자는 소득이 얼마까지 되나요?</summary><div class="a"><p>이자·배당·사업·근로·연금·기타소득을 합쳐 연 2,000만원 이하이어야 합니다. 사업소득은 원칙적으로 없어야 하고, 사업자등록이 없으면 연 500만원까지 인정됩니다(주택임대소득 제외). 재산세 과세표준 합이 5.4억원 이하이면 소득 2,000만원까지, 5.4억원 초과 9억원 이하이면 연 1,000만원 이하이어야 하며, 9억원을 넘으면 탈락합니다.</p></div></details>
+    <details class="qa"><summary>2027년에는 무엇이 달라지나요?</summary><div class="a"><p>2026년 12월 7일 국회 보건복지위를 통과한 개정안은 2027년 4월부터 소득 하위 30%에 월 38만원, 30~45%에 35만 9,000원(예산 기준 35만 8,790원), 45~70%에 34만 9,700원을 지급합니다. 소득 하위 45% 이하 부부의 감액률은 20%에서 10%로 낮아집니다. 다만 법사위·본회의와 2027년 고시가 남아 있어 확정된 내용이 아닙니다.</p></div></details>
+    <details class="qa"><summary>입력한 정보는 어디에 저장되나요?</summary><div class="a"><p>이 브라우저의 저장 공간에만 저장되고 서버로 전송되지 않습니다. 광고·추적 스크립트도 넣지 않았습니다. 초기화 버튼으로 언제든 지울 수 있습니다.</p></div></details>
+    </div>
+  </section>
+
+  <section class="rv-verse" aria-labelledby="verse-title">
+    <div class="rv-verse__card">
+      <p class="rv-verse__eyebrow"><i aria-hidden="true"></i>리차드 실무 &amp; K-헤리티지 유니버스</p>
+      <h2 class="rv-verse__title" id="verse-title">함께 쓰는 무료 도구 15종</h2>
+      <p class="rv-verse__desc">회사와 집안에서 바로 쓰는 무료 도구 15종을 직접 만들었습니다. 서버로 보내는 값 없이 브라우저 안에서만 동작하고, 광고·추적 스크립트를 넣지 않았습니다.</p>
+      <ul class="rv-verse__grid">
+        <li><a href="https://ydnhayla.github.io/paycheck-lab/" rel="noopener noreferrer" target="_blank"><strong><span>월급계산소</span></strong><span>실수령액·퇴직금·연차 계산</span></a></li>
+        <li><a href="https://ydnhayla.github.io/cancel-guide/" rel="noopener noreferrer" target="_blank"><strong><span>해지바로</span></strong><span>구독 15종 공식 해지 링크</span></a></li>
+        <li><a href="https://ydnhayla.github.io/polite-no/" rel="noopener noreferrer" target="_blank"><strong><span>거절의 품격</span></strong><span>상황별 정중한 거절 멘트</span></a></li>
+        <li><a href="https://ydnhayla.github.io/pw-studio/" rel="noopener noreferrer" target="_blank"><strong><span>비밀번호 스튜디오</span></strong><span>사이트 규칙에 맞는 비밀번호</span></a></li>
+        <li><a href="https://ydnhayla.github.io/naming-rule/" rel="noopener noreferrer" target="_blank"><strong><span>파일명 규칙소</span></strong><span>팀 표준 파일명·폴더 규칙</span></a></li>
+        <li><a href="https://ydnhayla.github.io/dday-keeper/" rel="noopener noreferrer" target="_blank"><strong><span>만료일 지킴이</span></strong><span>기프티콘·쿠폰 D-Day 관리</span></a></li>
+        <li><a href="https://ydnhayla.github.io/exit-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·실업급여 계산소</span></strong><span>퇴직금·실업급여·연차수당</span></a></li>
+        <li><a href="https://ydnhayla.github.io/year-end-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>연말정산 미리계산소</span></strong><span>환급액·공제 한도·12월 절세</span></a></li>
+        <li><a href="https://ydnhayla.github.io/sub-audit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>고정비·구독 누수 진단소</span></strong><span>새는 구독료 진단·해지 절약</span></a></li>
+        <li><a href="https://ydnhayla.github.io/loan-jeonse-lab/" rel="noopener noreferrer" target="_blank"><strong><span>전월세·대출 갈아타기 계산소</span></strong><span>전세 vs 월세·갈아타기 손익</span></a></li>
+        <li><a href="https://ydnhayla.github.io/freelance-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>N잡·프리랜서 종소세 계산소</span></strong><span>3.3% 환급·부업 합산·건보료</span></a></li>
+        <li><a href="https://ydnhayla.github.io/housing-loan-lab/" rel="noopener noreferrer" target="_blank"><strong><span>청약 가점 & 주담대 한도 계산소</span></strong><span>84점 가점·스트레스 DSR 한도</span></a></li>
+        <li><a href="https://ydnhayla.github.io/retire-insurance-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·이직 건보료·국민연금 비교 계산소</span></strong><span>임의계속가입·지역가입자·추납</span></a></li>
+        <li><a href="https://ydnhayla.github.io/longterm-care-lab/" rel="noopener noreferrer" target="_blank"><strong><span>부모님 장기요양·간병비 계산소</span></strong><span>등급별 한도·본인부담·복지용구</span></a></li>
+        <li><a href="https://ydnhayla.github.io/basic-pension-lab/" rel="noopener noreferrer" target="_blank"><strong><span>기초연금·건보 피부양자 진단소</span><em class="rv-verse__now">여기</em></strong><span>수급액·부부감액·피부양자 자격</span></a></li>
+      </ul>
+      <p class="rv-verse__more"><a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">리차드의 업무 자동화 실전 노트</a> · <a href="https://ydnhayla.gumroad.com/" rel="noopener noreferrer" target="_blank">Gumroad 자료실</a> · <a href="https://ydnhayla.itch.io/" rel="noopener noreferrer" target="_blank">itch.io 게임·에셋</a></p>
+      <p class="rv-verse__note">모든 도구는 무료이며 회원가입이 없습니다. 입력값은 브라우저에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <p class="footer-note"><strong>기초연금·건보 피부양자 자격 진단소</strong> · 2026년 1월 1일 시행 기준의 참고용 시뮬레이션입니다. 행정·법률 자문이 아니며 실제 결정과 다를 수 있습니다.</p>
+      <p class="footer-note">근거: 기초연금법 제3조·제5조·제8조와 시행령 제10조·제11조, 「기초연금 지급대상자 선정기준액, 기준연금액 및 소득인정액 산정 세부기준에 관한 고시」(보건복지부고시 제2026-156호), 「국민건강보험법」 제5조·시행령 제41조·시행규칙 제2조 별표 1·1의2, 국민건강보험공단 「2026년도 보험료율 인상 안내」, 2027년 기초연금법 일부개정안(2026.12.7. 복지위). 확인일 2026.12.13.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="guide.html">2026 기준</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+      <a href="https://richard-automation.blogspot.com/" rel="noopener" target="_blank">블로그</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/calc.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>
